@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <h2>Campus Lost & Found</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            {% if user %}
+                <a href="/report">Report Item</a>
+                <a href="/dashboard">Dashboard</a>
+                {% if user.role == 'admin' %}
+                    <a href="/admin">Admin</a>
+                {% endif %}
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Lost Something? Find It Here!</h1>
+    <p>A smart platform to report lost and found items in your college.</p>
+
+    {% if user %}
+        <a href="/report" class="btn">Report an Item</a>
+    {% else %}
+        <a href="/register" class="btn">Get Started</a>
+    {% endif %}
+</section>
+
+<section class="container">
+    <h2 class="section-title">Search Lost & Found Items</h2>
+
+    <form action="/" method="GET" class="search-form">
+        <input type="text" name="q"
+               placeholder="Search item name, category or location..."
+               value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2 class="section-title">Recent Reports</h2>
+
+    <div class="item-grid">
+
+        {% for item in items %}
+        <div class="item-card">
+
+            {% if item.photo %}
+                <img src="{{ url_for('static', filename='uploads/' + item.photo) }}"
+                     alt="Item photo" class="item-image">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            <div class="item-info">
+                <span class="status {{ item.item_type|lower }}">
+                    {{ item.item_type }}
+                </span>
+
+                <h3>{{ item.name }}</h3>
+                <p><strong>Category:</strong> {{ item.category }}</p>
+                <p><strong>Location:</strong> {{ item.location }}</p>
+                <p><strong>Date:</strong> {{ item.item_date }}</p>
+
+                {% if user %}
+                    <a href="{{ url_for('item_details', item_id=item.id) }}"
+                       class="btn">View Details</a>
+                {% else %}
+                    <a href="/login" class="btn">Login to View</a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+            <p>No items have been reported yet.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Campus Lost & Found Management System</p>
+    <p>Helping students find their lost belongings.</p>
+</footer>
+
+</body>
+</html>

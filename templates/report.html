@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <h2>Campus Lost & Found</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<div class="form-container wide">
+    <h2>Report Lost or Found Item</h2>
+    <p>Enter the details of your item below.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Item Name</label>
+        <input type="text" name="name" placeholder="Example: Black Wallet" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Electronics</option>
+            <option>ID Card</option>
+            <option>Wallet</option>
+            <option>Books</option>
+            <option>Keys</option>
+            <option>Clothing</option>
+            <option>Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea name="description" rows="4"
+                  placeholder="Describe the item..." required></textarea>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               placeholder="Example: College Library" required>
+
+        <label>Date</label>
+        <input type="date" name="item_date" required>
+
+        <label>Report Type</label>
+        <select name="item_type" required>
+            <option value="Lost">Lost Item</option>
+            <option value="Found">Found Item</option>
+        </select>
+
+        <label>Upload Item Photo</label>
+        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp">
+
+        <button type="submit" class="btn full-btn">Submit Report</button>
+
+    </form>
+</div>
+
+</body>
+</html>
